@@ -1,10 +1,10 @@
 namespace http_range;
 import std;
 struct Span { first: i64, end: i64 }
-fn range_diagnostic(rc: i64) -> const u8[:] {
+inline fn range_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; } if rc == 1 { return "invalid byte range"; } if rc == 2 { return "range not satisfiable"; } if rc == 3 { return "too many ranges"; } return "invalid multipart options or budget";
 }
-fn decimal(s: const u8[:]) -> i64 {
+inline fn decimal(s: const u8[:]) -> i64 {
     if s.len == 0 { return -1; } var n = 0;
     for c in s { if c < 48 || c > 57 { return -1; } let d = (c as i64) - 48; if n > (9223372036854775807 - d) / 10 { return -1; } n = n * 10 + d; } return n;
 }
